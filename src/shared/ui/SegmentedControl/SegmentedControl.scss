@@ -1,0 +1,62 @@
+.segmented-control {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  &__legend {
+    color: var(--color-white);
+  }
+
+  &__list {
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    width: fit-content;
+    padding: 4px;
+    border: var(--border);
+    border-radius: var(--border-radius);
+  }
+
+  &__input {
+    appearance: none;
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+
+  &__item {
+    position: relative;
+    padding: 12px 28px;
+    color: var(--color-creamy-1);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition:
+      background-color var(--duration),
+      color var(--duration);
+    user-select: none;
+
+    @include tablet-below {
+      padding: 8px 20px;
+    }
+
+    @include hover-focus {
+      color: var(--color-accent);
+      background-color: rgba(226, 177, 98, 0.1);
+    }
+
+    &.is-active {
+      color: var(--color-darkest);
+      background-color: var(--color-white);
+      pointer-events: none;
+    }
+  }
+
+  &__label {
+    font-weight: 500;
+    pointer-events: none;
+  }
+}

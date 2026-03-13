@@ -1,0 +1,41 @@
+:root {
+  --color-green: #363a2b;
+  --color-darkest: #2e2a24;
+  --color-primary-dark: #2e2a24;
+  --color-accent: #e2b162;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-creamy-1: #e8dfd3;
+  --color-creamy-2: #bbaf9f;
+  --color-yellow-icon: #facc15;
+  --color-green-icon: #22c55e;
+  --color-red-icon: #ef4444;
+  --color-error: #ff6060;
+  --color-grey: #808080;
+
+  --border: 1px solid var(--color-creamy-1);
+  --border-error: 1px solid var(--color-error);
+
+  --border-radius: 4px;
+
+  --font-family-accent: "nudista-web", sans-serif;
+  --font-family-base: "Arial", sans-serif;
+
+  --container-padding-x: #{fluid(
+      $container-padding-desktop,
+      $container-padding-mobile
+    )};
+  --container-width: #{fluid($desktop-width, $min-viewport-width)};
+
+  --section-gap: #{fluid($section-gap-desktop, $section-gap-mobile)};
+
+  --duration: 0.2s;
+  --duration-long: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0.001s;
+    --duration-long: 0.001s;
+  }
+}

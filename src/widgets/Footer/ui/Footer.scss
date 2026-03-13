@@ -1,0 +1,367 @@
+.footer {
+  &__top {
+    overflow: hidden;
+    color: var(--color-white);
+    background-color: var(--color-darkest);
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+    padding-top: 80px;
+    padding-bottom: 80px;
+
+    @include tablet-below {
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+  }
+
+  &__heading-wrapper {
+    position: relative;
+    anchor-name: --heading-anchor;
+  }
+
+  .footer__heading {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+
+    @include tablet-below {
+      flex-flow: row wrap;
+    }
+
+    &-1 {
+      justify-self: flex-end;
+      color: var(--color-accent);
+    }
+
+    &-bottom {
+      margin-left: auto;
+
+      @include tablet-above {
+        display: contents;
+      }
+    }
+
+    &-2 {
+      align-self: flex-end;
+      padding-right: 23%;
+
+      @include tablet-below {
+        order: 2;
+        align-self: auto;
+        padding-right: 0;
+      }
+    }
+
+    &-3 {
+      align-self: flex-end;
+
+      @include tablet-below {
+        order: 3;
+        align-self: auto;
+        margin-left: 0.5ch;
+        padding-right: 0;
+      }
+    }
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+
+    @include tablet-below {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+
+  &__form-col {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  &__description {
+    max-width: 445px;
+    color: var(--color-creamy-2);
+
+    @include tablet-above {
+      position: absolute;
+      bottom: anchor(bottom);
+      left: anchor(left);
+      position-anchor: --heading-anchor;
+    }
+  }
+
+  &__info-col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @include tablet-below {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  &__direct-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &-text {
+      line-height: 1.5;
+      color: var(--color-creamy-2);
+    }
+
+    &-link {
+      font-size: 1.25rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--color-white);
+      transition: color var(--duration);
+
+      @include hover-focus {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  &__flower {
+    position: absolute;
+    right: -350px;
+    bottom: 100px;
+    width: 750px;
+    max-width: none;
+    pointer-events: none;
+
+    @include tablet-below {
+      display: none;
+    }
+  }
+
+  &__bar {
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+    padding-bottom: 40px;
+
+    @include tablet-below {
+      padding-top: 48px;
+      padding-bottom: 32px;
+    }
+  }
+
+  &__bar-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    @include tablet-below {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  &__bar-top {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+
+    @include tablet-below {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+
+  &__bar-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @include tablet-below {
+      align-items: center;
+    }
+  }
+
+  &__bar-right {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include tablet-below {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  &__bar-links {
+    display: flex;
+    gap: 48px;
+
+    @include tablet-below {
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+  }
+
+  &__bar-link {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: inherit;
+    transition: color var(--duration);
+
+    @include hover-focus {
+      color: var(--color-accent);
+    }
+  }
+
+  &__bar-contacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+
+    @include tablet-below {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__bar-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    @include tablet-below {
+      align-items: center;
+    }
+
+    &-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-creamy-2);
+    }
+
+    &-value {
+      font-size: 1.125rem;
+      font-style: normal;
+      text-decoration: none;
+      color: inherit;
+      transition: color var(--duration);
+
+      @include hover-focus {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  &__developer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    @include tablet-below {
+      align-items: center;
+    }
+
+    &-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-grey);
+
+      @include tablet-below {
+        color: var(--color-creamy-2);
+      }
+    }
+
+    &-logo {
+      width: 180px;
+      height: auto;
+    }
+  }
+
+  &__leaf {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+
+    @include tablet-below {
+      display: none;
+    }
+
+    &--1 {
+      top: 30%;
+      left: 42%;
+      width: 160px;
+      transform: rotate(-30deg);
+    }
+
+    &--2 {
+      top: 55%;
+      left: 30%;
+      width: 200px;
+      transform: rotate(20deg);
+    }
+  }
+
+  &__disclaimer {
+    max-width: 520px;
+    font-size: 0.6875rem;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-grey);
+
+    @include tablet-below {
+      text-align: center;
+      color: var(--color-creamy-2);
+    }
+  }
+
+  &__bottom-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-grey);
+
+    @include tablet-below {
+      flex-direction: column;
+      gap: 16px;
+      color: var(--color-creamy-2);
+    }
+  }
+
+  &__copyright {
+    @include tablet-above {
+      margin-right: auto;
+    }
+  }
+
+  &__gdpr-link,
+  &__made-by {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--duration);
+
+    @include hover-focus {
+      color: var(--color-accent);
+    }
+  }
+}

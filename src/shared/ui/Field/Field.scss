@@ -1,0 +1,71 @@
+.field {
+  --controlHeight: 49px;
+  --fieldSpacing: 12px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  row-gap: 12px;
+
+  &__label {
+    color: var(--color-white);
+  }
+
+  &__error {
+    flex: 1;
+    font-size: 0.875rem;
+    text-align: right;
+    color: var(--color-error);
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__body {
+    display: flex;
+    column-gap: 12px;
+    width: 100%;
+  }
+
+  &__control {
+    width: 100%;
+    height: var(--controlHeight);
+    padding: var(--fieldSpacing);
+    color: var(--color-creamy-1);
+    background-color: transparent;
+    border: var(--border);
+    border-radius: var(--border-radius);
+    transition:
+      background-color var(--duration),
+      color var(--duration),
+      border-color var(--duration);
+
+    @include hover-focus($focusVisible: true) {
+      color: var(--color-black);
+      background-color: var(--color-white);
+    }
+
+    &:user-invalid {
+      border-color: var(--color-error);
+    }
+
+    &:disabled {
+      @include disabled;
+    }
+  }
+
+  textarea.field__control {
+    min-height: calc(var(--controlHeight) * 3);
+    resize: vertical;
+  }
+
+  &--error {
+    .field__control {
+      border-color: var(--color-error);
+    }
+  }
+}

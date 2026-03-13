@@ -1,0 +1,71 @@
+.button {
+  --buttonTextColor: var(--color-darkest);
+  --buttonBgColor: var(--color-accent);
+
+  @include flex-center(true);
+
+  height: 52px;
+  padding: 18px 30px;
+  font-weight: 500;
+  color: var(--buttonTextColor);
+  background-color: var(--buttonBgColor);
+  border: 1px solid transparent;
+  border-radius: 54px;
+  cursor: pointer;
+  transition:
+    background-color var(--duration),
+    color var(--duration),
+    border-color var(--duration);
+  user-select: none;
+
+  @include hover-focus {
+    --buttonTextColor: var(--color-white);
+    --buttonBgColor: var(--color-darkest);
+
+    border-color: var(--color-creamy-1);
+  }
+
+  &:disabled {
+    @include disabled;
+  }
+
+  &--dark {
+    --buttonTextColor: var(--color-white);
+    --buttonBgColor: var(--color-darkest);
+
+    @include hover-focus {
+      --buttonTextColor: var(--color-darkest);
+      --buttonBgColor: var(--color-white);
+    }
+  }
+
+  &--green {
+    --buttonTextColor: var(--color-white);
+    --buttonBgColor: var(--color-green);
+
+    @include hover-focus {
+      --buttonTextColor: var(--color-white);
+      --buttonBgColor: var(--color-darkest);
+    }
+  }
+
+  &--white {
+    --buttonTextColor: var(--color-darkest);
+    --buttonBgColor: var(--color-white);
+
+    @include hover-focus {
+      --buttonTextColor: var(--color-white);
+      --buttonBgColor: var(--color-darkest);
+    }
+  }
+
+  &--transparent {
+    --buttonBgColor: transparent;
+    --buttonTextColor: var(--color-white);
+
+    @include hover-focus {
+      --buttonTextColor: var(--color-accent);
+      --buttonBgColor: transparent;
+    }
+  }
+}

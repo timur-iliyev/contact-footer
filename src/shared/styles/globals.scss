@@ -1,0 +1,84 @@
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family-base);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-creamy-1);
+  background-color: var(--color-darkest);
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+  font-family: var(--font-family-accent);
+  color: var(--color-white);
+}
+
+h1,
+.h1 {
+  font-size: fluid(160, 52);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+h2,
+.h2 {
+  font-size: fluid(40, 24);
+  font-weight: 400;
+}
+
+h3,
+.h3 {
+  font-size: fluid(32, 20);
+  font-weight: 400;
+}
+
+h4,
+.h4 {
+  font-size: fluid(20, 16);
+  font-weight: 400;
+}
+
+h5,
+.h5 {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+h6,
+.h6 {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+a,
+button,
+label,
+input,
+textarea,
+select,
+svg * {
+  transition-duration: var(--duration);
+}
+
+a {
+  color: inherit;
+
+  &[class] {
+    text-decoration: none;
+  }
+}
+
+:focus-visible {
+  @include focus-visible;
+}
